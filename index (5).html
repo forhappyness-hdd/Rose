@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The language of love</title>
+<style>html,body,#root{margin:0;height:100%;background:#050205;overflow:hidden}canvas{display:block;touch-action:none}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>window.__started=new Promise(function(r){window.__go=r})</script>
+<script>window.addEventListener('error',function(e){var d=document.createElement('pre');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9;margin:0;padding:10px;background:#300;color:#fff;font:12px monospace;white-space:pre-wrap';d.textContent='ERROR: '+e.message+' '+(e.filename||'');document.body.appendChild(d)})</script>
+<script>
+(function(){
+  var a=new Audio('./music.mp3');a.loop=true;a.volume=0.7;a.preload='auto';
+  var want=false,userOff=false;
+  var b=document.createElement('button');
+  b.textContent='\uD83D\uDD07';b.setAttribute('aria-label','music');
+  b.style.cssText='position:fixed;top:12px;right:12px;z-index:10;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:20px';
+  document.body.appendChild(b);
+  function play(){a.play().then(function(){want=true;b.textContent='\uD83D\uDD0A'}).catch(function(){})}
+  function stop(){want=false;a.pause();b.textContent='\uD83D\uDD07'}
+  b.addEventListener('click',function(){if(a.paused){userOff=false;play()}else{userOff=true;stop()}});
+  var o=document.createElement('div');
+  o.style.cssText='position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#2a0a1c,#050205 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;font-family:Georgia,serif;padding:24px;transition:opacity 1s';
+  o.innerHTML='<div style="letter-spacing:6px;font-size:12px;color:#ff6fa5;font-family:monospace">I LOVE YOU \u00D7 22,186</div><div style="font-size:38px;margin:14px 0 8px;line-height:1.15">the language<br>of <span style="color:#ff5c9d">love</span></div><div style="opacity:.6;font-size:14px;margin-bottom:34px">117 languages \u00B7 one flower</div>';
+  var s=document.createElement('button');s.textContent="Let\u2019s begin";
+  s.style.cssText='padding:14px 40px;border-radius:999px;border:1px solid #ff5c9d;background:rgba(255,92,157,.15);color:#fff;font-size:18px;font-family:inherit;box-shadow:0 0 24px rgba(255,92,157,.5)';
+  o.appendChild(s);document.body.appendChild(o);
+  s.addEventListener('click',function(){userOff=false;play();window.__go();o.style.opacity=0;o.style.pointerEvents='none';setTimeout(function(){o.remove()},1000)});
+  document.addEventListener('pointerdown',function(e){if(e.target!==b&&!want&&!userOff)play()},{once:false});
+  document.addEventListener('visibilitychange',function(){if(document.hidden){a.pause()}else if(want){a.play().catch(function(){})}});
+  window.addEventListener('pagehide',function(){a.pause()});
+})();
+</script>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
